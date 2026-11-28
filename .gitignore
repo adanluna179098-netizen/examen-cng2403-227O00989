@@ -9,3 +9,4 @@ __pycache__/
 secrets.*
 credenciales*
 *.token
+scripts/_*.json
