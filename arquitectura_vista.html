@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arquitectura propuesta - Portal en clúster</title>
+<style>
+ body { font-family: Consolas, "Courier New", monospace; background:#101826; color:#e8eef7; margin:0; padding:28px; }
+ h1 { font-family: Segoe UI, sans-serif; color:#7fc4ff; margin-top:0; }
+ .meta { font-family: Segoe UI, sans-serif; color:#9fb3cc; margin-bottom:20px; }
+ pre { background:#182338; border:1px solid #35507a; border-radius:8px; padding:18px; font-size:15px; line-height:1.45; overflow:auto; }
+ strong { color:#ffd479; }
+</style>
+</head>
+<body>
+<h1>Arquitectura propuesta: portal en un clúster</h1>
+<div class="meta">Adan Gonzalez Luna · Matrícula 227O00989 · Examen práctico 3</div>
+<pre>
+                  +---------------------+
+                  |   Plano de control  |
+                  +----------+----------+
+                             |
+             +---------------+---------------+
+             |                               |
+     +-------v-------+                 +------v------+
+     | Nodo trabajo 1|                 | Nodo trabajo 2|
+     |  Réplica A    |                 | Réplica B     |
+     +---------------+                 | Réplica C     |
+             ^                         | Réplica A' *  |
+             |                         +---------------+
+             |   * Tras falla de W1, A se reubica en W2
+     +-------+--------+
+     |  portal-svc    |  &lt;- distribuye tráfico entre A, B y C
+     +----------------+
+
+Réplicas deseadas: 3  |  Nodos de trabajo: 2  |  Plano de control: 1
+<strong>No se instaló Kubernetes: es solo el diseño solicitado.</strong>
+</pre>
+</body>
+</html>
